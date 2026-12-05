@@ -137,9 +137,16 @@ function afficher() {
     const pris = !!c.offertPar;
     const lien = c.lien && lienSur(c.lien);
 
+    // Les morceaux de la précision séparés par « · » ; « déjà acheté… » devient une étiquette
+    const morceaux = (c.detail || "").split(/\s*·\s*/).filter(Boolean);
+    const dejaAchete = morceaux.filter((m) => /^d[ée]j[àa] achet[ée]/i.test(m));
+    const autres = morceaux.filter((m) => !dejaAchete.includes(m));
     const detail = el("div", { class: "cadeau-detail" },
-      c.detail || "",
-      lien ? el("span", {}, c.detail ? " · " : "", el("a", { href: lien, target: "_blank", rel: "noopener" }, "voir le lien")) : "",
+      autres.join(" · "),
+      lien ? el("span", {}, autres.length ? " · " : "", el("a", { href: lien, target: "_blank", rel: "noopener" }, "voir le lien")) : "",
+    );
+    const etiquettes = dejaAchete.map((m) =>
+      el("div", { class: "deja-achete" }, "🛍️ ", el("strong", {}, m.charAt(0).toUpperCase() + m.slice(1))),
     );
     const prix = typeof c.prix === "number"
       ? el("div", { class: "cadeau-prix", title: "Prix estimé" }, `≈ ${afficherPrix(c.prix)}`)
@@ -168,7 +175,7 @@ function afficher() {
 
     ol.append(el("li", { class: `cadeau${pris ? " pris" : ""}` },
       vignette,
-      el("div", {}, el("div", { class: "cadeau-titre" }, c.titre), detail, prix),
+      el("div", {}, el("div", { class: "cadeau-titre" }, c.titre), ...etiquettes, detail, prix),
       actions,
     ));
   }
