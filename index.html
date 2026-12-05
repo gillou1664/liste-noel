@@ -42,6 +42,8 @@
         <label>Cadeau <input name="titre" required maxlength="120" placeholder="Ex. : une écharpe rouge"></label>
         <label>Précision <span class="facultatif">(facultatif)</span> <input name="detail" maxlength="200" placeholder="Auteur, taille, couleur…"></label>
         <label>Lien <span class="facultatif">(facultatif)</span> <input name="lien" type="url" maxlength="500" placeholder="https://…"></label>
+        <label>Image <span class="facultatif">(facultatif : adresse d'une image, clic droit › « Copier l'adresse de l'image »)</span> <input name="image" maxlength="500" placeholder="https://…/photo.jpg"></label>
+        <label>Prix estimé <span class="facultatif">(facultatif, en €)</span> <input name="prix" type="number" min="0" max="99999" step="0.01" inputmode="decimal" placeholder="Ex. : 25"></label>
         <button type="submit">Ajouter à la liste</button>
       </form>
     </details>
@@ -60,7 +62,7 @@
       <p class="dlg-titre" id="dlg-offrir-titre"></p>
       <label>Ton prénom <input id="dlg-prenom" required maxlength="40" autocomplete="given-name"></label>
       <div class="dlg-actions">
-        <button value="annuler" formnovalidate class="secondaire">Annuler</button>
+        <button type="button" data-fermer="annuler" class="secondaire">Annuler</button>
         <button value="ok">🎁 C'est noté !</button>
       </div>
     </form>
@@ -72,10 +74,12 @@
       <label>Cadeau <input id="ed-titre" required maxlength="120"></label>
       <label>Précision <input id="ed-detail" maxlength="200"></label>
       <label>Lien <input id="ed-lien" type="url" maxlength="500"></label>
+      <label>Image <span class="facultatif">(adresse d'une image)</span> <input id="ed-image" maxlength="500"></label>
+      <label>Prix estimé <span class="facultatif">(en €)</span> <input id="ed-prix" type="number" min="0" max="99999" step="0.01" inputmode="decimal"></label>
       <div class="dlg-actions">
-        <button value="supprimer" formnovalidate class="danger">Supprimer</button>
+        <button type="button" data-fermer="supprimer" class="danger">Supprimer</button>
         <span class="espace"></span>
-        <button value="annuler" formnovalidate class="secondaire">Annuler</button>
+        <button type="button" data-fermer="annuler" class="secondaire">Annuler</button>
         <button value="ok">Enregistrer</button>
       </div>
     </form>

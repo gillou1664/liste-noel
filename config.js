@@ -39,19 +39,28 @@ export const LISTE_INITIALE = [
   {
     titre: "Kill Team : Armageddon",
     detail: "",
+    image: "img/kill-team-armageddon.webp",
     offertPar: "(déjà acheté)",
   },
   {
     titre: "Berserk — Édition Prestige, tomes 1 et 2",
-    detail: "",
+    detail: "Kentaro Miura, Glénat",
+    image: "img/berserk-prestige-1-2.webp",
+    prix: 52.8,
     offertPar: "(déjà acheté)",
   },
   {
     titre: "Les Cités des Anciens — L'intégrale 1",
-    detail: "Robin Hobb",
+    detail: "Robin Hobb, J'ai Lu",
+    lien: "https://www.leslibraires.fr/livre/9782290141267",
+    image: "img/cites-anciens-1.webp",
+    prix: 20.9,
   },
   {
     titre: "Les Cités des Anciens — L'intégrale 2",
-    detail: "Robin Hobb",
+    detail: "Robin Hobb, J'ai Lu",
+    lien: "https://www.leslibraires.fr/livre/9782290155394",
+    image: "img/cites-anciens-2.webp",
+    prix: 20.9,
   },
 ];

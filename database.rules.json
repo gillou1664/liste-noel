@@ -14,6 +14,8 @@
             "titre":     { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
             "detail":    { ".validate": "newData.isString() && newData.val().length <= 200" },
             "lien":      { ".validate": "newData.isString() && newData.val().length <= 500" },
+            "image":     { ".validate": "newData.isString() && newData.val().length <= 500" },
+            "prix":      { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 100000" },
             "offertPar": { ".validate": "newData.isString() && newData.val().length <= 40" },
             "offertLe":  { ".validate": "newData.isNumber()" },
             "ordre":     { ".validate": "newData.isNumber()" },

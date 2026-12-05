@@ -90,8 +90,9 @@ h1 {
   counter-increment: cadeau;
   position: relative;
   display: grid;
-  grid-template-columns: 2.4rem 1fr auto;
-  gap: .3rem .8rem;
+  grid-template-columns: 2.4rem 6.5rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: .3rem 1rem;
   align-items: start;
   padding: .9rem .4rem;
   border-bottom: 2px dashed #e5d9c3;
@@ -106,8 +107,37 @@ h1 {
 .cadeau-titre { font-family: var(--main); font-size: 1.65rem; line-height: 1.2; overflow-wrap: anywhere; }
 .cadeau-detail { font-size: 1.05rem; color: var(--gris); }
 .cadeau-detail a { color: var(--encre); }
+.cadeau-prix {
+  display: inline-block; margin-top: .3rem;
+  font-family: var(--main); font-size: 1.25rem; color: var(--rouge);
+}
 
-.cadeau-actions { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+/* Vignette façon photo scotchée sur la lettre */
+.vignette {
+  grid-row: span 2;
+  position: relative;
+  background: #fff; padding: .3rem .3rem .9rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.18);
+  transform: rotate(-3deg);
+}
+.cadeau:nth-child(even) .vignette { transform: rotate(2.5deg); }
+.vignette::before {
+  content: ""; position: absolute; top: -.45rem; left: 50%;
+  width: 2.6rem; height: .9rem; margin-left: -1.3rem;
+  background: rgba(255, 235, 160, .75); transform: rotate(-4deg);
+}
+.vignette img { display: block; width: 100%; height: 5.5rem; object-fit: contain; }
+.vignette.vide { padding: 0; box-shadow: none; background: none; }
+.vignette.vide::before { display: none; }
+.vignette.vide::after {
+  content: "🎁"; display: flex; align-items: center; justify-content: center;
+  height: 5.5rem; font-size: 2.6rem; opacity: .55;
+}
+.vignette.vide img, .vignette.vide a { display: none; }
+.cadeau.pris .vignette { filter: grayscale(.7); opacity: .7; }
+body.sans-spoil .cadeau.pris .vignette { filter: none; opacity: 1; }
+
+.cadeau-actions { grid-column: 3; display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; margin-top: .2rem; }
 
 .cadeau.pris .cadeau-titre {
   text-decoration: line-through; text-decoration-color: var(--rouge);
@@ -191,6 +221,10 @@ dialog h2 { font-family: var(--main); font-weight: normal; color: var(--rouge); 
   .timbre span { font-size: .65rem; }
   .intro { margin-right: 3.5rem; }
   h1 { font-size: 2.2rem; }
-  .cadeau { grid-template-columns: 1.8rem 1fr; }
-  .cadeau-actions { grid-column: 2; justify-content: flex-start; }
+  .cadeau { grid-template-columns: 1.6rem 4.6rem 1fr; gap: .3rem .7rem; }
+  .vignette img, .vignette.vide::after { height: 4.2rem; }
+  .cadeau-titre { font-size: 1.4rem; }
+  .cadeau { grid-template-rows: auto; }
+  .vignette { grid-row: auto; }
+  .cadeau-actions { grid-column: 2 / -1; margin-top: .3rem; }
 }

@@ -17,6 +17,8 @@ function listeDeDepart() {
       titre: c.titre,
       detail: c.detail || "",
       lien: c.lien || "",
+      image: c.image || "",
+      prix: c.prix ?? null,
       offertPar: c.offertPar || "",
       ordre: t0 + i,
     };
@@ -104,6 +106,23 @@ function lienSur(url) {
   } catch { return null; }
 }
 
+// Adresse d'image : chemin du site (img/…) ou adresse http(s)
+function imageSure(url) {
+  try {
+    const u = new URL(url, location.href);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.href : null;
+  } catch { return null; }
+}
+
+// "20,5" ou "20.5" → 20.5 ; vide ou invalide → null
+function lirePrix(v) {
+  const n = parseFloat(String(v).replace(",", ".").replace(/\s|€/g, ""));
+  return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
+}
+
+const formatEuro = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
+const afficherPrix = (p) => formatEuro.format(p).replace(/,00\s/, " ");
+
 function afficher() {
   const ol = $("cadeaux");
   ol.replaceChildren();
@@ -122,6 +141,19 @@ function afficher() {
       c.detail || "",
       lien ? el("span", {}, c.detail ? " · " : "", el("a", { href: lien, target: "_blank", rel: "noopener" }, "voir le lien")) : "",
     );
+    const prix = typeof c.prix === "number"
+      ? el("div", { class: "cadeau-prix", title: "Prix estimé" }, `≈ ${afficherPrix(c.prix)}`)
+      : "";
+
+    const src = c.image && imageSure(c.image);
+    const vignette = el("div", { class: "vignette" });
+    if (src) {
+      const img = el("img", { src, alt: "", loading: "lazy" });
+      img.addEventListener("error", () => vignette.classList.add("vide"));
+      vignette.append(lien ? el("a", { href: lien, target: "_blank", rel: "noopener", tabindex: "-1" }, img) : img);
+    } else {
+      vignette.classList.add("vide");
+    }
 
     const actions = el("div", { class: "cadeau-actions" });
     if (pris) {
@@ -135,7 +167,8 @@ function afficher() {
     actions.append(el("button", { class: "icone", title: "Modifier", "aria-label": "Modifier", onclick: () => ouvrirEditer(id, c) }, "✏️"));
 
     ol.append(el("li", { class: `cadeau${pris ? " pris" : ""}` },
-      el("div", {}, el("div", { class: "cadeau-titre" }, c.titre), detail),
+      vignette,
+      el("div", {}, el("div", { class: "cadeau-titre" }, c.titre), detail, prix),
       actions,
     ));
   }
@@ -187,6 +220,8 @@ function ouvrirEditer(id, c) {
   $("ed-titre").value = c.titre || "";
   $("ed-detail").value = c.detail || "";
   $("ed-lien").value = c.lien || "";
+  $("ed-image").value = c.image || "";
+  $("ed-prix").value = typeof c.prix === "number" ? c.prix : "";
   $("dlg-editer").returnValue = "";
   $("dlg-editer").showModal();
 }
@@ -205,6 +240,8 @@ $("dlg-editer").addEventListener("close", async () => {
         titre,
         detail: $("ed-detail").value.trim(),
         lien: $("ed-lien").value.trim(),
+        image: $("ed-image").value.trim(),
+        prix: lirePrix($("ed-prix").value),
       });
     }
   } catch (e) { erreur("Oups, ça n'a pas marché."); console.error(e); }
@@ -218,11 +255,23 @@ $("form-ajout").addEventListener("submit", async (ev) => {
   const bouton = f.querySelector("button");
   bouton.disabled = true;
   try {
-    await stockage.ajouter({ titre, detail: f.detail.value.trim(), lien: f.lien.value.trim() });
+    await stockage.ajouter({
+      titre,
+      detail: f.detail.value.trim(),
+      lien: f.lien.value.trim(),
+      image: f.image.value.trim(),
+      prix: lirePrix(f.prix.value),
+    });
     f.reset();
   } catch (e) { erreur("Oups, l'ajout n'a pas marché."); console.error(e); }
   bouton.disabled = false;
 });
+
+// Boutons « Annuler » / « Supprimer » des fenêtres : de simples boutons (pas des
+// boutons d'envoi), sinon la touche Entrée déclencherait le premier d'entre eux.
+document.querySelectorAll("dialog [data-fermer]").forEach((b) =>
+  b.addEventListener("click", () => b.closest("dialog").close(b.dataset.fermer)),
+);
 
 // Anti-spoiler (mémorisé sur cet appareil)
 const antiSpoil = $("anti-spoil");
