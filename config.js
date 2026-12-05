@@ -42,10 +42,18 @@ export const LISTE_INITIALE = [
     image: "img/kill-team-armageddon.webp",
   },
   {
-    titre: "Berserk — Édition Prestige, tomes 1 et 2",
+    titre: "Berserk — Édition Prestige, tome 1",
     detail: "Kentaro Miura, Glénat · déjà acheté par Gilles",
-    image: "img/berserk-prestige-1-2.webp",
-    prix: 52.8,
+    lien: "https://www.leslibraires.fr/livre/9782344067802",
+    image: "img/berserk-prestige-1.webp",
+    prix: 24.9,
+  },
+  {
+    titre: "Berserk — Édition Prestige, tome 2",
+    detail: "Kentaro Miura, Glénat · déjà acheté par Gilles",
+    lien: "https://www.leslibraires.fr/livre/9782344067819",
+    image: "img/berserk-prestige-2.webp",
+    prix: 27.9,
   },
   {
     titre: "Les Cités des Anciens — L'intégrale 1",
