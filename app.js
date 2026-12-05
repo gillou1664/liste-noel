@@ -305,6 +305,17 @@ async function demarrer() {
   $("date").textContent = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   neige();
 
+  // Photo dans le timbre en haut à droite (sinon le Père Noël)
+  if (CONFIG.photo) {
+    const img = el("img", { src: CONFIG.photo, alt: `Photo de ${CONFIG.prenom}` });
+    img.addEventListener("error", () => {
+      $("timbre").classList.remove("avec-photo");
+      img.replaceWith(el("span", { class: "timbre-image", "aria-hidden": "true" }, "🎅"));
+    });
+    $("timbre").querySelector(".timbre-image").replaceWith(img);
+    $("timbre").classList.add("avec-photo");
+  }
+
   const configure = CONFIG.firebase && CONFIG.firebase.databaseURL;
   try {
     stockage = configure ? await stockageFirebase() : stockageLocal();
