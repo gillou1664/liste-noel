@@ -38,16 +38,14 @@ export const CONFIG = {
 export const LISTE_INITIALE = [
   {
     titre: "Kill Team : Armageddon",
-    detail: "",
+    detail: "Déjà acheté par Gilles",
     image: "img/kill-team-armageddon.webp",
-    offertPar: "(déjà acheté)",
   },
   {
     titre: "Berserk — Édition Prestige, tomes 1 et 2",
-    detail: "Kentaro Miura, Glénat",
+    detail: "Kentaro Miura, Glénat · déjà acheté par Gilles",
     image: "img/berserk-prestige-1-2.webp",
     prix: 52.8,
-    offertPar: "(déjà acheté)",
   },
   {
     titre: "Les Cités des Anciens — L'intégrale 1",
