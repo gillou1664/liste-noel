@@ -115,6 +115,14 @@ h1 {
 .cadeau-titre { font-family: var(--main); font-size: 1.65rem; line-height: 1.2; overflow-wrap: anywhere; }
 .cadeau-detail { font-size: 1.05rem; color: var(--gris); }
 .cadeau-detail a { color: var(--encre); }
+.deja-achete {
+  display: inline-block; margin: .25rem 0 .15rem;
+  padding: .05rem .6rem; border-radius: 6px;
+  background: #fff3c4; border: 1.5px dashed #d4a017;
+  color: #7a5200; font-size: 1.05rem;
+  transform: rotate(-1deg);
+}
+.deja-achete strong { font-weight: bold; }
 .cadeau-prix {
   display: inline-block; margin-top: .3rem;
   font-family: var(--main); font-size: 1.25rem; color: var(--rouge);
