@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ma liste au Père Noël</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="neige" aria-hidden="true"></div>
+
+  <main class="lettre">
+    <div class="timbre" aria-hidden="true">🎅<span>Pôle Nord</span></div>
+
+    <p class="date" id="date"></p>
+    <h1>Cher Père Noël,</h1>
+    <p class="intro">
+      Cette année, j'ai été très sage (enfin, presque).
+      Voici ce qui me ferait plaisir :
+    </p>
+
+    <p class="aide">
+      Pour offrir un cadeau, clique sur <strong>« Je l'offre ! »</strong> et écris ton prénom :
+      les autres sauront que c'est réservé. Tu peux aussi ajouter une idée ou corriger la liste.
+    </p>
+
+    <p class="demo" id="demo" hidden>
+      Mode démo : la base partagée n'est pas encore branchée, les changements restent dans ce navigateur.
+    </p>
+    <p class="chargement" id="chargement">Le lutin va chercher la liste…</p>
+    <p class="erreur" id="erreur" hidden></p>
+
+    <ol class="cadeaux" id="cadeaux"></ol>
+
+    <details class="ajout">
+      <summary>✏️ Ajouter une idée de cadeau</summary>
+      <form id="form-ajout">
+        <label>Cadeau <input name="titre" required maxlength="120" placeholder="Ex. : une écharpe rouge"></label>
+        <label>Précision <span class="facultatif">(facultatif)</span> <input name="detail" maxlength="200" placeholder="Auteur, taille, couleur…"></label>
+        <label>Lien <span class="facultatif">(facultatif)</span> <input name="lien" type="url" maxlength="500" placeholder="https://…"></label>
+        <button type="submit">Ajouter à la liste</button>
+      </form>
+    </details>
+
+    <p class="signature">Bisous,<br><span id="prenom"></span></p>
+
+    <label class="spoil">
+      <input type="checkbox" id="anti-spoil">
+      C'est ma liste : cacher qui offre quoi 🙈
+    </label>
+  </main>
+
+  <dialog id="dlg-offrir">
+    <form method="dialog">
+      <h2>Super, tu offres :</h2>
+      <p class="dlg-titre" id="dlg-offrir-titre"></p>
+      <label>Ton prénom <input id="dlg-prenom" required maxlength="40" autocomplete="given-name"></label>
+      <div class="dlg-actions">
+        <button value="annuler" formnovalidate class="secondaire">Annuler</button>
+        <button value="ok">🎁 C'est noté !</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-editer">
+    <form method="dialog">
+      <h2>Modifier le cadeau</h2>
+      <label>Cadeau <input id="ed-titre" required maxlength="120"></label>
+      <label>Précision <input id="ed-detail" maxlength="200"></label>
+      <label>Lien <input id="ed-lien" type="url" maxlength="500"></label>
+      <div class="dlg-actions">
+        <button value="supprimer" formnovalidate class="danger">Supprimer</button>
+        <span class="espace"></span>
+        <button value="annuler" formnovalidate class="secondaire">Annuler</button>
+        <button value="ok">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

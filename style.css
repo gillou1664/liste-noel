@@ -1,0 +1,196 @@
+:root {
+  --nuit: #16324f;
+  --nuit-2: #0d1f33;
+  --papier: #fffaf0;
+  --ligne: #b9d3ea;
+  --marge: #e7a1a1;
+  --encre: #1f3a7a;
+  --rouge: #c0392b;
+  --vert: #2e7d4f;
+  --gris: #6b6b6b;
+  --main: "Gochi Hand", "Comic Sans MS", cursive;
+  --texte: "Patrick Hand", "Comic Sans MS", cursive;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, var(--nuit), var(--nuit-2));
+  font-family: var(--texte);
+  font-size: 1.2rem;
+  color: var(--encre);
+  padding: 2.5rem 1rem 4rem;
+}
+
+/* ── Neige ─────────────────────────────────────── */
+.neige {
+  position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+}
+.neige span {
+  position: absolute; top: -2rem; color: #fff; opacity: .8;
+  animation: tombe linear infinite;
+}
+@keyframes tombe {
+  to { transform: translate(var(--derive, 30px), 110vh) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neige { display: none; }
+}
+
+/* ── Lettre ────────────────────────────────────── */
+.lettre {
+  position: relative; z-index: 1;
+  max-width: 44rem; margin: 0 auto;
+  background-color: var(--papier);
+  background-image:
+    linear-gradient(90deg, transparent 3.2rem, var(--marge) 3.2rem, var(--marge) 3.35rem, transparent 3.35rem),
+    repeating-linear-gradient(transparent 0 2.15rem, var(--ligne) 2.15rem 2.2rem);
+  padding: 2.5rem 2rem 2.5rem 4.4rem;
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.45);
+  transform: rotate(-.6deg);
+}
+
+.timbre {
+  position: absolute; top: 1.2rem; right: 1.2rem;
+  width: 5.2rem; height: 6rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 2.6rem; background: #fdf1d8;
+  border: 3px dotted var(--rouge); outline: 4px solid #fdf1d8;
+  transform: rotate(6deg);
+}
+.timbre span { white-space: nowrap; font-family: var(--main); font-size: .85rem; color: var(--rouge); }
+
+.date { margin: 0; color: var(--gris); font-family: var(--main); }
+
+h1 {
+  font-family: var(--main); font-weight: normal;
+  font-size: 2.8rem; color: var(--rouge);
+  margin: .4rem 0 .6rem;
+}
+.intro { font-family: var(--main); font-size: 1.5rem; margin: 0 6rem 1rem 0; line-height: 1.45; }
+
+.aide {
+  font-size: 1rem; color: var(--gris);
+  border-left: 3px solid var(--vert); padding-left: .7rem;
+}
+.demo, .erreur {
+  font-size: 1rem; padding: .5rem .8rem; border-radius: 6px;
+}
+.demo { background: #fff3c4; color: #7a5b00; }
+.erreur { background: #fde2e0; color: var(--rouge); }
+.chargement { font-family: var(--main); color: var(--gris); }
+
+/* ── Cadeaux ───────────────────────────────────── */
+.cadeaux { list-style: none; padding: 0; margin: 1.5rem 0; counter-reset: cadeau; }
+
+.cadeau {
+  counter-increment: cadeau;
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4rem 1fr auto;
+  gap: .3rem .8rem;
+  align-items: start;
+  padding: .9rem .4rem;
+  border-bottom: 2px dashed #e5d9c3;
+}
+.cadeau::before {
+  content: counter(cadeau) ".";
+  font-family: var(--main); font-size: 1.8rem; color: var(--vert);
+  line-height: 1.1;
+}
+
+.cadeau > div { min-width: 0; }
+.cadeau-titre { font-family: var(--main); font-size: 1.65rem; line-height: 1.2; overflow-wrap: anywhere; }
+.cadeau-detail { font-size: 1.05rem; color: var(--gris); }
+.cadeau-detail a { color: var(--encre); }
+
+.cadeau-actions { display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+
+.cadeau.pris .cadeau-titre {
+  text-decoration: line-through; text-decoration-color: var(--rouge);
+  text-decoration-thickness: 2px;
+}
+.tampon {
+  display: inline-block;
+  font-family: var(--main); font-size: 1.1rem; color: var(--vert);
+  border: 2px solid var(--vert); border-radius: 6px;
+  padding: 0 .5rem; transform: rotate(-4deg);
+  background: rgba(46,125,79,.06);
+}
+
+/* Anti-spoiler : on n'affiche ni qui offre ni ce qui est pris */
+body.sans-spoil .tampon,
+body.sans-spoil .btn-offrir,
+body.sans-spoil .btn-annuler { display: none; }
+body.sans-spoil .cadeau.pris .cadeau-titre { text-decoration: none; }
+
+/* ── Boutons et formulaires ───────────────────── */
+button {
+  font-family: var(--main); font-size: 1.15rem;
+  border: none; border-radius: 999px; cursor: pointer;
+  padding: .35rem 1rem;
+  background: var(--rouge); color: #fff;
+  box-shadow: 0 2px 0 #8e2a20;
+}
+button:hover { filter: brightness(1.08); }
+button:active { transform: translateY(1px); box-shadow: none; }
+button:disabled { opacity: .5; cursor: wait; }
+button.secondaire { background: #e9e2d3; color: var(--encre); box-shadow: 0 2px 0 #c9bfa9; }
+button.danger { background: transparent; color: var(--rouge); box-shadow: none; text-decoration: underline; }
+button.icone {
+  background: transparent; box-shadow: none; color: var(--gris);
+  padding: .2rem .4rem; font-size: 1.1rem;
+}
+.btn-annuler { font-size: .95rem; padding: .15rem .7rem; }
+
+.ajout { margin: 1.5rem 0; }
+.ajout summary { cursor: pointer; font-family: var(--main); font-size: 1.4rem; color: var(--vert); }
+form { display: flex; flex-direction: column; gap: .7rem; margin-top: .8rem; }
+label { display: flex; flex-direction: column; gap: .2rem; font-size: 1.05rem; }
+.facultatif { color: var(--gris); font-size: .9rem; }
+input {
+  font-family: var(--texte); font-size: 1.15rem; color: var(--encre);
+  padding: .45rem .6rem; border: 2px solid #d8cdb8; border-radius: 8px; background: #fff;
+}
+input:focus { outline: none; border-color: var(--vert); }
+form > button { align-self: flex-start; }
+
+.signature { font-family: var(--main); font-size: 1.6rem; text-align: right; margin-top: 2rem; }
+.signature span { font-size: 2.2rem; color: var(--rouge); }
+
+.spoil {
+  flex-direction: row; align-items: center; gap: .5rem;
+  font-size: .95rem; color: var(--gris); margin-top: 1.5rem;
+}
+
+/* ── Fenêtres ─────────────────────────────────── */
+dialog {
+  border: none; border-radius: 12px; padding: 1.5rem;
+  width: min(26rem, 92vw);
+  background: var(--papier); color: var(--encre);
+  font-family: var(--texte);
+  box-shadow: 0 10px 40px rgba(0,0,0,.4);
+}
+dialog::backdrop { background: rgba(10,25,45,.6); }
+dialog h2 { font-family: var(--main); font-weight: normal; color: var(--rouge); margin: 0; }
+.dlg-titre { font-family: var(--main); font-size: 1.4rem; margin: .2rem 0 .4rem; }
+.dlg-actions { display: flex; gap: .5rem; justify-content: flex-end; align-items: center; margin-top: .4rem; }
+.dlg-actions .espace { flex: 1; }
+
+/* ── Petit écran ──────────────────────────────── */
+@media (max-width: 560px) {
+  body { padding: 1rem .5rem 3rem; }
+  .lettre { padding: 2rem 1rem 2rem 3rem; transform: none;
+    background-image:
+      linear-gradient(90deg, transparent 2.2rem, var(--marge) 2.2rem, var(--marge) 2.35rem, transparent 2.35rem),
+      repeating-linear-gradient(transparent 0 2.15rem, var(--ligne) 2.15rem 2.2rem); }
+  .timbre { width: 3.8rem; height: 4.4rem; font-size: 1.8rem; }
+  .timbre span { font-size: .65rem; }
+  .intro { margin-right: 3.5rem; }
+  h1 { font-size: 2.2rem; }
+  .cadeau { grid-template-columns: 1.8rem 1fr; }
+  .cadeau-actions { grid-column: 2; justify-content: flex-start; }
+}

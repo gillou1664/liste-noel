@@ -1,0 +1,26 @@
+{
+  "rules": {
+    "listes": {
+      "$liste": {
+        ".read": true,
+        "initialisee": {
+          ".write": true,
+          ".validate": "newData.isBoolean()"
+        },
+        "cadeaux": {
+          ".write": true,
+          "$id": {
+            ".validate": "newData.hasChildren(['titre']) || !newData.exists()",
+            "titre":     { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120" },
+            "detail":    { ".validate": "newData.isString() && newData.val().length <= 200" },
+            "lien":      { ".validate": "newData.isString() && newData.val().length <= 500" },
+            "offertPar": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "offertLe":  { ".validate": "newData.isNumber()" },
+            "ordre":     { ".validate": "newData.isNumber()" },
+            "$autre":    { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
