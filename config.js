@@ -8,7 +8,7 @@ export const CONFIG = {
 
   // Photo affichée dans le timbre en haut à droite (ex. "img/photo.jpg").
   // Laisser vide ("") pour garder le Père Noël.
-  photo: "img/photo.jpg",
+  photo: "img/photo.jpg?v=2",
 
   // Identifiant de la liste dans la base (changer pour faire une autre liste, ex. "noel2027")
   listeId: "noel2026",
